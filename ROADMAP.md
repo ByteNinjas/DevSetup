@@ -64,10 +64,11 @@ Status: `[x]` done, `[~]` started, `[ ]` planned. Features are built roughly in 
   (typescript 7 native) and a dev-server boot on :1420 are green — do one
   full `tauri dev` session on first real use to close the old dev-flow
   concern completely.
-- [ ] Unmaintained-crate chain cleanup — `proc-macro-error` and
-  `unsafe-libyaml` have no fixed release; the exemption lapses when
-  dependencies stop pulling them (watch Dependabot majors, serde_yaml
-  replacements).
+- [ ] Unmaintained-crate chain cleanup — `proc-macro-error`, `unsafe-libyaml`
+  and `chrono` have no fixed release; the exemption lapses when dependencies
+  stop pulling them (watch Dependabot majors, serde_yaml replacements and
+  tauri-utils dropping serde_with's optional chrono dependency). `chrono` is
+  lockfile-only today: it is not enabled in the feature graph for any target.
 
 - The Doctor terminal-PATH check starts your `$SHELL` interactively (bash, zsh, sh, dash or fish) and is an approximation: shell frameworks that print output or ask questions can make it report "could not check".
 - Upgrading Node through mise installs a new Node version, and global npm packages (Codex CLI, Gemini CLI, pnpm) from the old version are not carried over. Install them again afterwards; DevSetup then shows them as missing.
