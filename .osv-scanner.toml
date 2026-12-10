@@ -7,6 +7,13 @@
 # Regenerate checks: scripts/deps.sh   (local parity with the CI audit)
 [[PackageOverrides]]
 ecosystem = "crates.io"
+name = "chrono"
+version = "0.4.45"
+ignore = true
+reason = "RUSTSEC-2026-0543: unmaintained crate, no fixed release exists. It is an optional dependency of serde_with (pulled by tauri-utils) and is not enabled in the resolved feature graph for any supported target; it remains in the feature-independent lockfile. Clears when tauri-utils drops serde_with or serde_with drops the chrono option."
+
+[[PackageOverrides]]
+ecosystem = "crates.io"
 name = "glib"
 version = "0.18.5"
 ignore = true
